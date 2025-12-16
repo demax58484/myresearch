@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mengxin Du – Research</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --bg: #ffffff;
+      --bg-light: #f9fafb;
+      --border: #e5e7eb;
+      --accent: #3b82f6;
+      --shadow: rgba(0, 0, 0, 0.05);
+      --shadow-md: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg-light);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 0 1px var(--border);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f2933 0%, #111827 100%), url('banner.jpg') center/cover no-repeat;
+      background-blend-mode: overlay;
+      color: #fff;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('banner.jpg') center/cover no-repeat;
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      text-align: right;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0.4rem 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    header a {
+      color: #bfdbfe;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    header a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -1.5rem;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--primary);
+      display: inline-block;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .proj-item, .pub-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .proj-item:hover, .pub-item:hover {
+      box-shadow: 0 4px 12px var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .proj-item strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .pub-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .pub-meta {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      margin: 0.25rem 0.5rem 0.25rem 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #bfdbfe;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 0.75rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-light);
+      padding: 2.5rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-light);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 2.5rem 1.5rem;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        padding: 2rem 1.5rem;
+      }
+
+      nav {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .proj-item, .pub-item {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-inner">
+        <h1>Mengxin Du</h1>
+        <p>PhD in Physics</p>
+        <p>The University of Texas at Dallas</p>
+        <p>Email: <a href="mailto:Mengxin.Du@UTDallas.edu">Mengxin.Du@UTDallas.edu</a></p>
+        <p>
+          <a href="https://scholar.google.com/scholar?hl=en&q=Mengxin+Du">Google Scholar</a> ·
+          <a href="https://www.linkedin.com/in/mengxin-du-67aa49337">LinkedIn</a> ·
+          <a href="CV.pdf">CV (PDF)</a>
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <section id="research">
+        <h2>Research Interests</h2>
+        <p>
+          I study quantum many-body physics and quantum information, with a focus on
+          driven cold-atom systems, time crystals, and quantum error correction.
+          My work combines realistic modeling of cold-atom experiments with
+          mathematical tools for understanding robustness and phases of matter in
+          out-of-equilibrium systems.
+        </p>
+        <p>
+          <a href="Research Statement-merged.pdf" target="_blank" rel="noopener">
+            Research Statement</a> (PDF)
+        </p>
+        <p>
+          <span class="tag">Quantum many-body</span>
+          <span class="tag">Cold atoms</span>
+          <span class="tag">Floquet / kicked systems</span>
+          <span class="tag">Time crystals</span>
+          <span class="tag">Quantum error correction</span>
+          <span class="tag">Quantum codes</span>
+          <span class="tag">Atomtronics</span>
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>Current Projects</h2>
+
+        <div class="proj-item">
+          <strong>Interacting Anderson transitions in kicked Bose–Einstein condensates</strong>
+          I investigate how interactions and trapping potentials reshape dynamical
+          Anderson metal–insulator transitions in kicked quantum gases, connecting
+          realistic simulations to current cold-atom experiments.
+        </div>
+
+        <div class="proj-item">
+          <strong>Cavity-induced time crystals with time-independent Hamiltonians</strong>
+          <a href="cavity-time-crystal-slides.pdf" target="_blank" rel="noopener">
+            Slides (PDF)</a> (Under construction)<br />
+          I study spin chains in optical cavities that realize time-crystal behavior
+          using an effectively time-independent Hamiltonian, mapping Floquet physics
+          into an extended-zone cavity picture with experimentally accessible signals.
+        </div>
+
+        <div class="proj-item">
+          <strong>Robust quantum codes from Knill–Laflamme signature vectors</strong>
+          I develop optimization and geometric tools on Stiefel manifolds to search
+          quantum code spaces using Knill–Laflamme coefficients, with the goal of
+          identifying robust, symmetry-structured codes.
+        </div>
+
+        <div class="proj-item">
+          <strong>Atomtronic transistor dynamics</strong>
+          I model coherent matter-wave emission in triple-well "transistor" geometries,
+          clarifying the role of resonances and interactions in controlling output
+          coherence for future atomtronic devices.
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>Selected Publications</h2>
+
+        <div class="pub-item">
+          <div class="pub-title">
+            Many-Body Anderson Metal-Insulator Transition using Kicked Quantum Gases
+          </div>
+          <div class="pub-meta">
+            Jun Hui See Toh, <strong>Mengxin Du</strong>, Xinxin Tang, Ying Su, Tristan Rojo,
+            Carson O. Patterson, Nicolas R. Williams, Chuanwei Zhang, and Subhadeep Gupta ·
+            arXiv:2305.14817 · 2023
+          </div>
+          <div>
+            Demonstrates a synthetic many-body Anderson metal–insulator transition in
+            kicked cold-atom gases and maps out the phase diagram directly connected
+            to ongoing experiments.
+            <a href="https://arxiv.org/abs/2305.14817">[arXiv]</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">
+            Coherent Matter Wave Emission from an Atomtronic Transistor
+          </div>
+          <div class="pub-meta">
+            Sasanka Dowarah, <strong>Mengxin Du</strong>, Alan Zanders, Shengwang Du,
+            Michael Kolodrubetz, and Chuanwei Zhang · arXiv:2510.03398 · 2025 (preprint)
+          </div>
+          <div>
+            Studies coherent transport in a triple-well Bose–Einstein condensate,
+            showing transistor-like behavior and identifying how interaction strength
+            controls matter-wave coherence.
+            <a href="https://arxiv.org/abs/2510.03398">[arXiv]</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-title">
+            Characterizing Quantum Codes via the Coefficients in Knill–Laflamme Conditions
+          </div>
+          <div class="pub-meta">
+            <strong>Mengxin Du</strong>, Chao Zhang, Yiu-Tung Poon, and Bei Zeng ·
+            arXiv:2410.07983 · 2024 (accepted to <em>npj Quantum Information</em> on Nov 24, 2025)
+          </div>
+          <div>
+            Introduces a signature-vector framework for Knill–Laflamme coefficients,
+            enabling systematic exploration of quantum code spaces and revealing new
+            codes and symmetry-preserving paths between known codes.
+            <a href="https://arxiv.org/abs/2410.07983">[arXiv]</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="teaching">
+        <h2>Teaching & Mentoring</h2>
+        <p>
+          I enjoy teaching and mentoring students interested in quantum physics and
+          computation.
+        </p>
+        <ul>
+          <li>Teaching Assistant, introductory physics courses, The University of Texas at Dallas (2019–2020).</li>
+          <li>Lectured and organized a class of 100+ students and managed elementary lab equipment.</li>
+          <li>Volunteer instructor, Quantum Information Summer Camp, UT Dallas (Summer 2023).</li>
+          <li>Mentored junior students and helped them adapt quickly to research in cold-atom and quantum information projects.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          Department of Physics<br />
+          The University of Texas at Dallas<br />
+          Richardson, TX, USA, 75083
+        </p>
+        <p>
+          Email: <a href="mailto:Mengxin.Du@UTDallas.edu">Mengxin.Du@UTDallas.edu</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      &copy; <span id="year"></span> Mengxin Du.
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </div>
+</body>
+</html>
